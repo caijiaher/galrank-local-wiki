@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0b12"><title>GalRank · 深夜视觉小说档案馆</title>
+  <link rel="stylesheet" href="/styles.css?v=night1">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="GalRank 首页"><span class="brand-mark">GR</span><span><strong>GalRank</strong><small>VISUAL NOVEL ARCHIVE</small></span></a>
+    <form class="search" id="searchForm" role="search"><label class="sr-only" for="searchInput">搜索视觉小说</label><span class="search-icon" aria-hidden="true"></span><input id="searchInput" type="search" placeholder="搜索标题 / 日文名 / VNDB ID" autocomplete="off"><button type="submit">检索档案</button></form>
+    <nav class="top-actions" aria-label="主导航"><a href="#ranking">排行榜</a><a href="/profile.html">我的档案</a></nav>
+  </header>
+
+  <main>
+    <section class="hero" id="homeStage" aria-labelledby="heroTitle">
+      <div class="hero-backdrop" aria-hidden="true"><img class="stage-backdrop" alt=""></div><div class="hero-grain" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow stage-kicker">VNDB LIVE ARCHIVE / TOP 50</p><h1 id="heroTitle" class="stage-title">今晚，翻开哪一页？</h1>
+        <p class="stage-subtitle">从社区高分作品中寻找下一段故事。</p><div class="stage-facts"></div><div class="stage-scores"></div><p class="stage-review"></p>
+        <div class="hero-actions"><button class="primary-button stage-open-button" type="button">查看作品档案</button><button class="secondary-button" id="randomButton" type="button">命运抽选</button></div>
+        <div class="stage-dots" aria-label="精选作品切换"></div>
+      </div>
+      <div class="hero-covers">
+        <button class="stage-cover-button" type="button" aria-label="打开精选作品"><img class="stage-cover is-prev" alt=""><img class="stage-cover is-current" alt=""><span class="stage-badge">LOADING</span></button>
+        <button class="stage-nav-button is-prev" data-stage-action="prev" type="button" aria-label="上一部">←</button><button class="stage-nav-button is-next" data-stage-action="next" type="button" aria-label="下一部">→</button>
+      </div>
+      <div class="hero-index" aria-hidden="true"><span>ARCHIVE</span><b id="statCount">--</b><small>ENTRIES</small></div>
+    </section>
+
+    <section class="archive-section" id="ranking">
+      <header class="section-heading"><div><p class="eyebrow">CURATED BY COMMUNITY</p><h2 id="listTitle">VNDB 高分档案</h2></div><p><span id="resultCount">0</span> 部作品 · 数据实时取自 VNDB</p></header>
+      <div class="filter-bar" aria-label="榜单筛选">
+        <button class="filter-reset" id="resetButton" type="button">Top 50</button>
+        <label>排序<select id="sortSelect"><option value="rank">社区排名</option><option value="rating">评分</option><option value="votes">投票热度</option><option value="released">最新发行</option></select></label>
+        <label>年代<select id="eraSelect"><option value="all">全部年代</option><option value="2020">2020 至今</option><option value="2010">2010–2019</option><option value="2000">2000–2009</option><option value="classic">2000 年前</option></select></label>
+        <label>篇幅<select id="lengthSelect"><option value="all">全部篇幅</option><option value="short">短篇 · 10h 内</option><option value="medium">中篇 · 10–30h</option><option value="long">长篇 · 30h+</option></select></label>
+        <label class="switch"><input id="hideSensitive" type="checkbox"><span></span>遮罩敏感封面</label>
+      </div>
+      <section class="status is-visible" id="statusPanel" role="status">正在连接 VNDB…</section><section class="grid" id="vnGrid" aria-live="polite"></section>
+    </section>
+  </main>
+
+  <dialog class="fate-modal" id="fateModal" aria-labelledby="fateTitle"><button class="modal-close" id="closeFate" aria-label="关闭命运抽选">×</button><p class="eyebrow">FORTUNE SELECTOR / TOP 500</p><h2 id="fateTitle">命运抽选</h2><div id="randomResult" class="fate-result"><p>从 Top 500 中抽取今夜与你相遇的作品。</p></div><div class="modal-actions"><button class="primary-button" id="rerollButton" type="button">开始抽选</button><button class="secondary-button" id="fateOpenButton" type="button" disabled>查看档案</button><button class="secondary-button" id="fateWishlistButton" type="button" disabled>加入想玩</button></div></dialog>
+
+  <aside class="drawer" id="detailDrawer" aria-hidden="true" aria-labelledby="detailTitle"><div class="drawer-backdrop" id="drawerBackdrop"></div><article class="drawer-panel" role="dialog" aria-modal="true"><button class="close-button" id="closeDrawer" type="button" aria-label="关闭详情">×</button>
+    <div class="detail-media"><img id="detailCover" class="detail-cover" src="/assets/placeholder.svg" alt=""><button class="reveal-cover" id="revealCover" type="button" hidden>显示此封面</button><div class="detail-score"><strong id="detailRating">--</strong><span>VNDB RATING</span></div></div>
+    <div class="detail-body"><p class="eyebrow" id="detailMeta">VNDB ARCHIVE</p><h2 id="detailTitle">选择一部作品</h2><p class="detail-alt" id="detailAlt"></p>
+      <div class="detail-tabs" role="tablist"><button class="is-active" data-detail-tab="archive" role="tab">作品资料</button><button data-detail-tab="personal" role="tab">我的记录</button></div>
+      <section class="detail-tab is-active" data-detail-panel="archive"><div class="score-row"><div><strong id="detailAverage">--</strong><span>平均分</span></div><div><strong id="detailVotes">--</strong><span>投票</span></div><div><strong id="detailLength">--</strong><span>篇幅</span></div></div><dl class="fact-list"><div><dt>制作方</dt><dd id="detailDevelopers">--</dd></div><div><dt>发行日</dt><dd id="detailReleased">--</dd></div><div><dt>内容提示</dt><dd id="detailContent">--</dd></div></dl><p class="description" id="detailDescription"></p><div class="tag-list" id="detailTags"></div><a class="text-link" id="detailLink" href="https://vndb.org" target="_blank" rel="noreferrer">在 VNDB 查看完整条目 ↗</a></section>
+      <section class="detail-tab" data-detail-panel="personal"><form class="personal-form" id="personalForm"><div class="form-head"><div><p class="eyebrow">PERSONAL LOG</p><h3>记录这段故事</h3></div><button class="danger-button" id="deleteEntryButton" type="button">移除</button></div><div class="form-row"><label>游玩状态<select id="statusInput"><option value="wishlist">想玩</option><option value="playing">在玩</option><option value="finished">已通关</option><option value="paused">搁置</option><option value="dropped">弃坑</option></select></label><label class="favorite-check"><input id="favoriteInput" type="checkbox">加入最爱</label></div><div class="score-grid"><label>剧情<input id="scoreStory" type="number" min="1" max="10" step="0.5"></label><label>角色<input id="scoreCharacter" type="number" min="1" max="10" step="0.5"></label><label>美术<input id="scoreVisual" type="number" min="1" max="10" step="0.5"></label><label>音乐<input id="scoreMusic" type="number" min="1" max="10" step="0.5"></label><label>系统<input id="scoreSystem" type="number" min="1" max="10" step="0.5"></label><label>总评<input id="scoreOverall" type="number" min="1" max="10" step="0.5"></label></div><label>短评<textarea id="reviewInput" rows="5" maxlength="2000" placeholder="写下它留给你的余韵…"></textarea></label><div class="form-actions"><button class="primary-button" type="submit">保存记录</button><span id="personalFormStatus" role="status"></span></div></form></section>
+    </div></article></aside>
+
+  <template id="cardTemplate"><article class="vn-card"><button class="card-open" type="button"><span class="cover-shell"><img class="cover" alt="" loading="lazy"><span class="rank"></span><span class="content-badge"></span><span class="cover-veil">受限封面<br><small>点击单独显示</small></span></span><span class="card-body"><span class="card-topline"><b class="rating"></b><small>VNDB</small><i class="personal-badge"></i></span><strong class="title"></strong><span class="alt-title"></span><span class="card-meta"><b class="year"></b><span class="length"></span><span><b class="votes"></b> 票</span></span></span></button></article></template>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js" defer></script><script src="/shared.js?v=night1" defer></script><script src="/app.js?v=night1" defer></script>
+</body></html>

@@ -1,0 +1,21 @@
+{
+  "name": "galrank-local-wiki",
+  "version": "1.0.0",
+  "description": "GalRank local visual novel wiki and personal library.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check profile-store.js && node --check public/shared.js && node --check public/app.js && node --check public/profile.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "visual-novel",
+    "vndb",
+    "galgame",
+    "local-wiki"
+  ],
+  "license": "MIT"
+}

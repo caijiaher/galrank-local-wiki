@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="600" viewBox="0 0 420 600" role="img" aria-labelledby="title desc">
+  <title id="title">封面占位图</title>
+  <desc id="desc">当 VNDB 条目没有封面时显示的 GalRank 占位图。</desc>
+  <rect width="420" height="600" fill="#ebe7df"/>
+  <rect x="34" y="34" width="352" height="532" rx="18" fill="#fffdf8" stroke="#ded8cd" stroke-width="2"/>
+  <path d="M92 418h236M92 456h164M92 494h208" stroke="#b8afa1" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="210" cy="215" r="92" fill="#e8f3f1"/>
+  <path d="M161 246c18-57 79-85 121-46 18 17 20 46 4 67-24 32-81 32-125-21z" fill="#0f766e"/>
+  <path d="M176 188c14-26 42-40 73-33 22 5 40 21 49 42-42-30-84-23-122-9z" fill="#b45309"/>
+  <text x="210" y="370" text-anchor="middle" fill="#1f2933" font-family="Segoe UI, Arial, sans-serif" font-size="36" font-weight="800">GalRank</text>
+</svg>
